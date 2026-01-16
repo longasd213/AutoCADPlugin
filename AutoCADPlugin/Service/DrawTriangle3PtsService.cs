@@ -13,11 +13,11 @@ namespace AutoCADPlugin.Commands
             var ed = doc.Editor;
             var db = doc.Database;
 
-            // 1️⃣ Điểm 1
+            // 1️ Điểm 1
             var p1Res = ed.GetPoint("\nChọn điểm thứ nhất:");
             if (p1Res.Status != PromptStatus.OK) return;
 
-            // 2️⃣ Điểm 2
+            // 2️ Điểm 2
             var p2Opts = new PromptPointOptions("\nChọn điểm thứ hai:")
             {
                 BasePoint = p1Res.Value,
@@ -26,7 +26,7 @@ namespace AutoCADPlugin.Commands
             var p2Res = ed.GetPoint(p2Opts);
             if (p2Res.Status != PromptStatus.OK) return;
 
-            // 3️⃣ Điểm 3
+            // 3️ Điểm 3
             var p3Opts = new PromptPointOptions("\nChọn điểm thứ ba:")
             {
                 BasePoint = p2Res.Value,
@@ -39,7 +39,7 @@ namespace AutoCADPlugin.Commands
             Point3d p2 = p2Res.Value;
             Point3d p3 = p3Res.Value;
 
-            // ❗ Tránh 3 điểm thẳng hàng
+            //  Tránh 3 điểm thẳng hàng
             if (IsCollinear(p1, p2, p3))
             {
                 ed.WriteMessage("\n3 điểm thẳng hàng – không tạo được tam giác.");
@@ -66,7 +66,7 @@ namespace AutoCADPlugin.Commands
             }
         }
 
-        // 🔍 Kiểm tra 3 điểm có thẳng hàng không
+        //  Kiểm tra 3 điểm có thẳng hàng không
         private static bool IsCollinear(Point3d a, Point3d b, Point3d c)
         {
             var ab = b - a;

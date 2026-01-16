@@ -14,11 +14,11 @@ namespace AutoCADPlugin.Commands
             var ed = doc.Editor;
             var db = doc.Database;
 
-            // 1️⃣ Chọn điểm gốc
+            // 1️ Chọn điểm gốc
             var ptRes = ed.GetPoint("\nChọn điểm bắt đầu tam giác:");
             if (ptRes.Status != PromptStatus.OK) return;
 
-            // 2️⃣ Nhập độ dài cạnh
+            // 2️ Nhập độ dài cạnh
             var lenRes = ed.GetDouble("\nNhập độ dài cạnh tam giác:");
             if (lenRes.Status != PromptStatus.OK || lenRes.Value <= 0)
             {

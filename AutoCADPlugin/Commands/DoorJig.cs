@@ -36,7 +36,7 @@ namespace AutoCADPlugin.Commands
             if (res.Status != PromptStatus.OK)
                 return SamplerStatus.Cancel;
 
-            // ⛔ Giới hạn 0–90°
+            //  Giới hạn 0–90
             var angle = res.Value;
             if (angle < 0) angle = 0;
             if (angle > MAX_ANGLE) angle = MAX_ANGLE;

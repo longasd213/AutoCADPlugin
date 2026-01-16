@@ -13,11 +13,11 @@ namespace AutoCADPlugin.Commands
             var ed = doc.Editor;
             var db = doc.Database;
 
-            // 1️⃣ Chọn tâm
+            // 1️ Chọn tâm
             var centerRes = ed.GetPoint("\nChọn tâm hình tròn:");
             if (centerRes.Status != PromptStatus.OK) return;
 
-            // 2️⃣ Nhập bán kính
+            // 2️ Nhập bán kính
             var radiusRes = ed.GetDouble("\nNhập bán kính:");
             if (radiusRes.Status != PromptStatus.OK || radiusRes.Value <= 0)
             {

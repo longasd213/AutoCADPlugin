@@ -12,7 +12,7 @@ namespace AutoCADPlugin.Commands
             var ed = doc.Editor;
             var db = doc.Database;
 
-            // 1️⃣ Chọn bản lề
+            // 1️ Chọn bản lề
             var ptRes = ed.GetPoint("\nChọn điểm bản lề cửa:");
             if (ptRes.Status != PromptStatus.OK) return;
 
@@ -27,7 +27,7 @@ namespace AutoCADPlugin.Commands
             var jig = new DoorJig(ptRes.Value, widthRes.Value);
             if (ed.Drag(jig).Status != PromptStatus.OK) return;
 
-            // 🔐 BẮT BUỘC KHI GỌI TỪ PALETTE / WPF
+            //  BẮT BUỘC KHI GỌI TỪ PALETTE / WPF
             using (doc.LockDocument())
             using (var tr = db.TransactionManager.StartTransaction())
             {
